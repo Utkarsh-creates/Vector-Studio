@@ -161,3 +161,7 @@ $RECYCLE.BIN/
 .impeccable/questions/
 
 # Intentional dataset: backend/img/images/*.jpg is source data and must remain trackable.
+
+SKILL.md
+SKILL_ani/
+SKILL_front/

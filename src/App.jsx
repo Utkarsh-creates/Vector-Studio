@@ -31,6 +31,7 @@ function App() {
     const started = performance.now();
     try {
       const health = await getHealth({ signal: controller.signal });
+      const latencyMs = Math.round(performance.now() - started);
       const [engineResult, collectionResult] = await Promise.allSettled([getEngine({ signal: controller.signal }), getCollection({ signal: controller.signal })]);
       setBackend((current) => ({
         ...current,
@@ -38,7 +39,7 @@ function App() {
         health,
         engine: engineResult.status === 'fulfilled' ? engineResult.value : current.engine,
         collection: collectionResult.status === 'fulfilled' ? collectionResult.value : current.collection,
-        latencyMs: Math.round(performance.now() - started),
+        latencyMs,
         checkedAt: new Date(),
         error: health.status !== 'healthy' ? 'Health check returned an unhealthy status.' : null,
       }));
