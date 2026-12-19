@@ -62,7 +62,7 @@ function SearchSkeletons() {
 function BackendStatus({ status }) {
   const labels = {
     checking: 'Checking backend',
-    connected: 'Search service connected',
+    connected: 'Backend ready',
     starting: 'Backend is starting',
     unavailable: 'Backend unavailable',
     unconfigured: 'API URL not configured',
@@ -72,6 +72,7 @@ function BackendStatus({ status }) {
     <div className={`backend-status backend-status-${status}`} role="status" aria-live="polite">
       <span className="backend-status-dot" aria-hidden="true" />
       <span>{labels[status] || labels.unavailable}</span>
+      {status === 'connected' && <span className="backend-status-detail">Render · free instance</span>}
     </div>
   );
 }
@@ -156,6 +157,11 @@ export default function SearchExperience({ backendStatus, metric }) {
           </div>
           <BackendStatus status={backendStatus} />
         </div>
+
+        <aside className="render-wakeup-note" aria-label="Render free tier response time">
+          <span className="render-note-mark" aria-hidden="true"><LoaderCircle size={16} /></span>
+          <p><strong>First search may take a moment.</strong> This backend runs on Render’s free tier and can spin down when idle. The first request after inactivity may take 50 seconds or more. If a search fails while the connection looks healthy, wait a little and try again.</p>
+        </aside>
 
         <form className="semantic-search-form" onSubmit={handleSubmit} aria-busy={isLoading}>
           <label className="visually-hidden" htmlFor="image-search-query">Describe the image you are looking for</label>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, CircleHelp, Database, Github, Image as ImageIcon, Layers3, Menu, Moon, Sun, Waypoints, X } from 'lucide-react';
+import { ArrowRight, CircleHelp, Database, Github, Image as ImageIcon, Layers3, LoaderCircle, Menu, Moon, Sun, Waypoints, X } from 'lucide-react';
 import logo from '../logo/vector-studio-logo.svg';
 import logoLight from '../logo/vector-studio-logo-light.svg';
 import SearchExperience from './components/SearchExperience.jsx';
@@ -15,7 +15,40 @@ function App() {
     health: null,
     engine: null,
     collection: null,
+    latencyMs: null,
+    checkedAt: null,
+    error: null,
   }));
+
+  async function refreshBackend() {
+    if (!isApiConfigured()) {
+      setBackend((current) => ({ ...current, status: 'unconfigured', error: 'Set VITE_API_BASE_URL to connect to the backend.' }));
+      return;
+    }
+    setBackend((current) => ({ ...current, status: 'checking', error: null }));
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 60000);
+    const started = performance.now();
+    try {
+      const health = await getHealth({ signal: controller.signal });
+      const [engineResult, collectionResult] = await Promise.allSettled([getEngine({ signal: controller.signal }), getCollection({ signal: controller.signal })]);
+      setBackend((current) => ({
+        ...current,
+        status: health.status === 'healthy' ? (health.dataset_loaded ? 'connected' : 'starting') : 'unavailable',
+        health,
+        engine: engineResult.status === 'fulfilled' ? engineResult.value : current.engine,
+        collection: collectionResult.status === 'fulfilled' ? collectionResult.value : current.collection,
+        latencyMs: Math.round(performance.now() - started),
+        checkedAt: new Date(),
+        error: health.status !== 'healthy' ? 'Health check returned an unhealthy status.' : null,
+      }));
+    } catch (error) {
+      const status = error?.name === 'AbortError' ? 'timeout' : error?.status === 401 || error?.status === 403 ? 'auth-failed' : error?.status >= 500 ? 'server-unavailable' : 'connection-failed';
+      setBackend((current) => ({ ...current, status, checkedAt: new Date(), error: error?.name === 'AbortError' ? 'The health check timed out after 60 seconds. Render may be waking from inactivity; retry shortly.' : error?.message || 'Could not reach the backend.' }));
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -28,32 +61,7 @@ function App() {
   }, [theme]);
 
   useEffect(() => {
-    if (!isApiConfigured()) return undefined;
-
-    const controller = new AbortController();
-    let mounted = true;
-
-    Promise.allSettled([
-      getHealth({ signal: controller.signal }),
-      getEngine({ signal: controller.signal }),
-      getCollection({ signal: controller.signal }),
-    ]).then(([healthResult, engineResult, collectionResult]) => {
-      if (!mounted) return;
-
-      const health = healthResult.status === 'fulfilled' ? healthResult.value : null;
-      const engine = engineResult.status === 'fulfilled' ? engineResult.value : null;
-      const collection = collectionResult.status === 'fulfilled' ? collectionResult.value : null;
-      const status = health?.status === 'healthy'
-        ? (health.dataset_loaded ? 'connected' : 'starting')
-        : 'unavailable';
-
-      setBackend({ status, health, engine, collection });
-    });
-
-    return () => {
-      mounted = false;
-      controller.abort();
-    };
+    refreshBackend();
   }, []);
 
   useEffect(() => {
@@ -87,6 +95,12 @@ function App() {
           <a className="brand" href="#top" aria-label="VECTOR Studio home"><img src={theme === 'dark' ? logoLight : logo} alt="VECTOR Studio" /></a>
           <button className="menu-toggle" aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X /> : <Menu />}</button>
           <nav className={mobileOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation">
+            <div className={`header-connection connection-${backend.status}`} role="status" aria-live="polite" title={backend.error || 'Backend health status'}>
+              <span className="connection-dot" aria-hidden="true" />
+              <span>{backend.status === 'connected' ? 'Connected' : backend.status === 'checking' ? 'Connecting' : backend.status === 'unconfigured' ? 'Setup required' : backend.status === 'timeout' ? 'Timed out' : backend.status === 'auth-failed' ? 'Auth failed' : backend.status === 'server-unavailable' ? 'Server unavailable' : backend.status === 'starting' ? 'Starting' : backend.status === 'unavailable' || backend.status === 'connection-failed' ? 'Connection failed' : 'Disconnected'}</span>
+              {backend.latencyMs !== null && backend.status === 'connected' && <span className="connection-latency">{backend.latencyMs} ms</span>}
+              {(backend.status !== 'connected' && backend.status !== 'starting' && backend.status !== 'checking') && <button type="button" onClick={refreshBackend}>Retry</button>}
+            </div>
             <a className="active" href="#top" onClick={() => setMobileOpen(false)}>Overview</a>
             <a href="#capabilities" onClick={() => setMobileOpen(false)}>Capabilities</a>
             <a href="#studio-preview" onClick={() => setMobileOpen(false)}>Search</a>
