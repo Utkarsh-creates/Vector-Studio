@@ -1,0 +1,163 @@
+# Node.js / Vite
+node_modules/
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Python environments, bytecode, packaging, and caches
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+.hypothesis/
+pytestdebug.log
+nosetests.xml
+junit.xml
+pip-wheel-metadata/
+*.egg
+*.egg-info/
+wheels/
+*.whl
+
+# General generated caches
+**/.cache/
+.cache/
+
+# CMake / Ninja build trees and generated metadata
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CMakeUserPresets.json
+build.ninja
+.ninja_deps
+.ninja_log
+
+# Compiled C/C++ and Python extension artifacts
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.pyd
+*.gch
+*.pch
+*.exe
+*.out
+*.gcda
+*.gcno
+*.profraw
+*.profdata
+*.dSYM/
+*.ilk
+*.pdb
+*.idb
+*.sdf
+*.opensdf
+
+# Backend runtime/downloaded dataset cache (re-created by the backend)
+/backend/data/
+
+# ONNX files emitted by the optimization scripts; keep the Docker/runtime
+# model trackable. backend/app/config.py and backend/Dockerfile require it.
+# ONNX models are kept locally, not committed to Git
+/backend/models/*.onnx
+
+# Local environment and secrets. Example templates stay commit-friendly.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.envrc
+!.envrc.example
+*.local
+secrets/
+.secrets/
+credentials.json
+credentials.*.json
+token.json
+token.*.json
+*.token
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Logs, temporary files, and test output
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.orig
+*.rej
+test-results/
+
+# IDE / editor user state (shared project settings remain trackable)
+.vs/
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/dataSources.local.xml
+.history/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.sublime-workspace
+
+# OS metadata
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Impeccable local/generated work state. Keep design.json, surfaces, and docs.
+.impeccable/build/state.json
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/config.local.json
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+
+# Intentional dataset: backend/img/images/*.jpg is source data and must remain trackable.

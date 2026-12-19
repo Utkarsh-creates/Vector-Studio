@@ -1,0 +1,10 @@
+
+fastapi
+uvicorn[standard]
+pydantic
+numpy
+onnxruntime
+transformers
+tokenizers
+pillow
+huggingface_hub

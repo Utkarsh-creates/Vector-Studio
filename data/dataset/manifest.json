@@ -1,0 +1,15 @@
+{
+    "dataset": "jxie/flickr8k",
+    "splits": [
+        "train",
+        "validation",
+        "test"
+    ],
+    "model": "openai/clip-vit-base-patch32",
+    "records": 8000,
+    "dimensions": 512,
+    "dtype": "float32",
+    "normalized": true,
+    "metric": "cosine_similarity",
+    "vector_format": "VECTR001"
+}

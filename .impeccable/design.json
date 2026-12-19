@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T03:15:00.000Z",
+  "title": "Design System: VECTOR Studio",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#1d2925",
+        "tonalRamp": [
+          "#111816",
+          "#1d2925",
+          "#34443b",
+          "#64716a",
+          "#aab6ac",
+          "#d9ded5",
+          "#f4f3ed",
+          "#fffefa"
+        ]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Field Green",
+        "canonical": "#2e765a",
+        "tonalRamp": [
+          "#173b2e",
+          "#235f48",
+          "#2e765a",
+          "#53855e",
+          "#82a675",
+          "#b1c99b",
+          "#dce8d3",
+          "#f5f7f1"
+        ]
+      },
+      "warmGlow": {
+        "role": "accent",
+        "displayName": "Warm Glow",
+        "canonical": "#d6a177",
+        "tonalRamp": [
+          "#70462f",
+          "#9c6241",
+          "#bc7953",
+          "#d6a177",
+          "#e0b18e",
+          "#ebc9af",
+          "#f5ddcf",
+          "#fcf2ea"
+        ]
+      },
+      "neutralBg": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f4f3ed",
+        "tonalRamp": [
+          "#18211c",
+          "#34443b",
+          "#64716a",
+          "#aab6ac",
+          "#d9ded5",
+          "#e9ece4",
+          "#f4f3ed",
+          "#fffefa"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Soft White",
+        "canonical": "#fffefa",
+        "tonalRamp": [
+          "#18211c",
+          "#34443b",
+          "#64716a",
+          "#aab6ac",
+          "#d9ded5",
+          "#e9ece4",
+          "#f4f3ed",
+          "#fffefa"
+        ]
+      },
+      "softSurface": {
+        "role": "neutral",
+        "displayName": "Moss Mist",
+        "canonical": "#e9ece4",
+        "tonalRamp": [
+          "#19231c",
+          "#303b34",
+          "#536259",
+          "#87958a",
+          "#b6c0b3",
+          "#d0d7cb",
+          "#e9ece4",
+          "#f4f3ed"
+        ]
+      },
+      "mutedText": {
+        "role": "neutral",
+        "displayName": "Sage Text",
+        "canonical": "#64716a",
+        "tonalRamp": [
+          "#1d2925",
+          "#34443b",
+          "#4e6154",
+          "#64716a",
+          "#87958a",
+          "#aab6ac",
+          "#d9ded5",
+          "#f4f3ed"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Field Rule",
+        "canonical": "#d9ded5",
+        "tonalRamp": [
+          "#202923",
+          "#303b34",
+          "#536259",
+          "#7a897d",
+          "#aab6ac",
+          "#c6cec3",
+          "#d9ded5",
+          "#f4f3ed"
+        ]
+      },
+      "darkBg": {
+        "role": "neutral",
+        "displayName": "Night Graphite",
+        "canonical": "#101517",
+        "tonalRamp": [
+          "#101517",
+          "#192124",
+          "#202b2e",
+          "#313c3e",
+          "#71807f",
+          "#b0b9b7",
+          "#f1f2ee",
+          "#fffefa"
+        ]
+      },
+      "teal": {
+        "role": "primary",
+        "displayName": "Soft Teal",
+        "canonical": "#a6d6c7",
+        "tonalRamp": [
+          "#29433d",
+          "#456b60",
+          "#679485",
+          "#8eb9a9",
+          "#a6d6c7",
+          "#b9e2d5",
+          "#d7eee6",
+          "#f1f8f5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The main product promise in the hero."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Supporting product and workflow explanations."
+      }
+    },
+    "shadows": [
+      {
+        "name": "preview-ambient",
+        "value": "0 18px 48px rgba(24,50,89,.10)",
+        "purpose": "Separate the hero product preview from the cool canvas."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(.165,.84,.44,1)",
+        "purpose": "Settle hero content, scroll reveals, and button responses."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.19,1,.22,1)",
+        "purpose": "Bring the product preview into the opening view."
+      },
+      {
+        "name": "theme-transition",
+        "value": "220ms ease",
+        "purpose": "Change theme colors without shifting layout."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "760px"
+      },
+      {
+        "name": "phone",
+        "value": "460px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "link",
+      "refersTo": "button-primary",
+      "description": "Primary local navigation action to the workflow.",
+      "html": "<a class=\"ds-button-primary\" href=\"#workflow\">Explore the workflow</a>",
+      "css": ".ds-button-primary{background:#1766ed;color:#fff;border:0;border-radius:9px;min-height:48px;padding:0 18px;font:700 14px Mada,sans-serif}.ds-button-primary:hover{background:#0b56dd}.ds-button-primary:focus-visible{outline:3px solid #78a9ff;outline-offset:3px}.ds-button-primary:active{background:#0b56dd}"
+    },
+    {
+      "name": "Secondary Action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet action for opening the VECTOR core source repository.",
+      "html": "<a class=\"ds-button-secondary\" href=\"https://github.com/Utkarsh-creates/Vector/tree/main\">VECTOR source</a>",
+      "css": ".ds-button-secondary{background:#fff;color:#101a32;border:1px solid #cbd7e8;border-radius:9px;min-height:48px;padding:0 18px;font:700 14px Mada,sans-serif}.ds-button-secondary:hover{border-color:#8caddb}.ds-button-secondary:focus-visible{outline:3px solid #78a9ff;outline-offset:3px}.ds-button-secondary:active{background:#f0f5fb}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Sticky local navigation with an active blue underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#overview\">Overview</a><a href=\"#capabilities\">Capabilities</a></nav>",
+      "css": ".ds-nav{display:flex;gap:24px;background:#fff;color:#36445e;font:600 15px Mada,sans-serif}.ds-nav a:hover{color:#1766ed}.ds-nav a:focus-visible{outline:3px solid #78a9ff;outline-offset:3px}.ds-nav a:active{color:#0b56dd}"
+    },
+    {
+      "name": "Illustrative Search Panel",
+      "kind": "custom",
+      "refersTo": "preview-panel",
+      "description": "Product preview making the query-to-Top-K path legible and clearly illustrative.",
+      "html": "<section class=\"ds-preview\"><strong>VECTOR Studio</strong><p>Illustrative retrieval · not live</p></section>",
+      "css": ".ds-preview{background:#fff;color:#101a32;border:1px solid #d9e1ec;border-radius:15px;padding:19px;box-shadow:0 18px 48px rgba(24,50,89,.10);font:600 14px Mada,sans-serif}.ds-preview p{color:#5b6880;font-size:11px;margin:8px 0 0}.ds-preview:focus-within{outline:2px solid #78a9ff;outline-offset:2px}"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Text query in the illustrative preview.",
+      "html": "<input class=\"ds-search-input\" value=\"A red bicycle under a tree\" />",
+      "css": ".ds-search-input{background:#fff;color:#283750;border:1px solid #bdcce0;border-radius:8px;height:40px;padding:0 12px;font:400 13px Mada,sans-serif}.ds-search-input:focus-visible{outline:3px solid #78a9ff;outline-offset:2px}.ds-search-input:active{border-color:#1766ed}"
+    },
+    {
+      "name": "Theme Switch",
+      "kind": "button",
+      "refersTo": "theme-toggle",
+      "description": "Switch themes and remember the preference.",
+      "html": "<button class=\"ds-theme-toggle\" aria-pressed=\"false\">Dark mode</button>",
+      "css": ".ds-theme-toggle{border:1px solid #d7ddd3;border-radius:999px;padding:0 12px;min-height:38px;background:#fffefa;color:#30443a;font:700 12px Mada,sans-serif}.ds-theme-toggle:focus-visible{outline:3px solid #a9cb69;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Clear Retrieval Console",
+    "overview": "VECTOR Studio opens with a centered graphite hero, a quiet technical grid, and slow ambient color drift. Warm paper surfaces and field-green actions support soft teal and muted amber accents. The illustrative search interface sits in a dedicated section below the hero.",
+    "keyCharacteristics": [
+      "Centered standalone hero followed by a dedicated Studio preview section.",
+      "Graphite hero with a subtle grid, warm glow, and gentle ambient drift.",
+      "Warm paper surfaces, field-green actions, soft teal, and muted amber.",
+      "Persistent light and dark themes with readable contrast.",
+      "Fine borders, modest radii, and restrained color use.",
+      "Mada is self-hosted in assets/fonts/."
+    ],
+    "rules": [
+      {
+        "name": "The Retrieval Path Rule",
+        "body": "Blue marks an action or VECTOR search state; it does not decorate unrelated content.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do label synthetic retrieval imagery as illustrative.",
+      "Do say that embeddings come from an external model when describing the workflow.",
+      "Do use local section anchors until product destinations are confirmed.",
+      "Do keep motion short, transform-based, and disabled for reduced-motion preferences.",
+      "Use warm paper and graphite surfaces with the matching existing light and dark VECTOR Studio logo marks.",
+      "Provide a persistent light and dark theme switch."
+    ],
+    "donts": [
+      "Don't imply VECTOR generates embeddings or that Studio is deployed.",
+      "Don't invent scores, benchmarks, customers, pricing, or indexing capabilities.",
+      "Don't present illustrative images as Flickr8k source data."
+    ]
+  }
+}
