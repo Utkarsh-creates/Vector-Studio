@@ -30,7 +30,7 @@ Developers build or study applications that generate embeddings with an external
 
 Confirmed capabilities: C++20 implementation; in-memory vector collections with fixed dimensionality; automatic vector IDs; add, retrieve, and remove operations; Euclidean distance, squared Euclidean distance, cosine similarity, and dot product; exact Top-K search; binary `.vec` import.
 
-VECTOR Core is the search engine. VECTOR Studio is the visual application and search interface. CLIP is an external embedding model; VECTOR does not generate embeddings. The Studio search backend is in development; the current landing page uses fixed local sample imagery and its query does not retrieve results. Do not present sample content as live results, fabricate similarity scores, or invent benchmarks, customers, pricing, or unsupported capabilities. Studio is not currently deployed. Documentation destination and license are not established in this repository.
+VECTOR Core is the search engine. VECTOR Studio is the visual application and search interface, backed by the separately deployed FastAPI service. CLIP generates each query embedding through ONNX Runtime using FP16 on CPU; VECTOR performs exact cosine-similarity search over stored Flickr8k embeddings. Search results include metadata, captions, raw public image URLs, and cosine-similarity scores. Do not fabricate results or scores, or invent benchmarks, customers, pricing, or unsupported capabilities. Documentation destination and license are not established in this repository.
 
 ## Brand Commitments
 
@@ -38,7 +38,7 @@ Product name: VECTOR. Studio name: VECTOR Studio. Existing logo assets: `logo/ve
 
 ## Evidence on Hand
 
-The workspace contains the two VECTOR Studio logo SVGs and the page assets. The user confirmed the core source at `https://github.com/Utkarsh-creates/Vector/tree/main`. Any landing-page retrieval visualization must be identified as illustrative.
+The workspace contains the two VECTOR Studio logo SVGs, the React/Vite frontend, and the FastAPI search API contract. The frontend requires `VITE_API_BASE_URL`; the final Render service origin and Vercel origin must be configured during deployment. The user confirmed the core source at `https://github.com/Utkarsh-creates/Vector/tree/main`.
 
 ## Product Principles
 

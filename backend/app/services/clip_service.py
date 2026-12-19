@@ -23,15 +23,26 @@ class CLIPService:
                 f"CLIP ONNX model not found: {self.model_path}"
             )
 
-        logger.info("Loading CLIP tokenizer: %s", model_name)
-        self.tokenizer = CLIPTokenizer.from_pretrained(model_name)
-
+        # Configure ONNX Runtime conservatively for low-memory CPU hosting.
         options = ort.SessionOptions()
+
         options.intra_op_num_threads = intra_op_num_threads
         options.inter_op_num_threads = 1
         options.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
 
-        logger.info("Loading CLIP ONNX model: %s", self.model_path)
+        # Reduce memory retained by ONNX Runtime.
+        options.enable_mem_pattern = False
+        options.enable_cpu_mem_arena = False
+
+        # Avoid expensive extended graph transformations at startup.
+        options.graph_optimization_level = (
+            ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
+        )
+
+        logger.info(
+            "Loading CLIP ONNX model: %s",
+            self.model_path,
+        )
 
         self.session = ort.InferenceSession(
             str(self.model_path),
@@ -45,6 +56,7 @@ class CLIPService:
         ]
 
         output_shape = self.session.get_outputs()[0].shape
+
         self.dimension = (
             int(output_shape[-1])
             if isinstance(output_shape[-1], int)
@@ -52,7 +64,14 @@ class CLIPService:
         )
 
         if self.session.get_providers()[0] != "CPUExecutionProvider":
-            raise RuntimeError("CLIP is not running on CPUExecutionProvider")
+            raise RuntimeError(
+                "CLIP is not running on CPUExecutionProvider"
+            )
+
+        # Load tokenizer after the ONNX session.
+        logger.info("Loading CLIP tokenizer: %s", model_name)
+
+        self.tokenizer = CLIPTokenizer.from_pretrained(model_name)
 
         logger.info(
             "CLIP ONNX ready | dimension=%d | inputs=%s",
@@ -97,7 +116,9 @@ class CLIPService:
         norm = np.linalg.norm(embedding)
 
         if not np.isfinite(norm) or norm <= 0:
-            raise RuntimeError("CLIP generated an invalid embedding")
+            raise RuntimeError(
+                "CLIP generated an invalid embedding"
+            )
 
         embedding /= norm
 

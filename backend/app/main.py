@@ -26,7 +26,6 @@ from app.services.image_service import ImageService
 from app.api.routes.search import router as search_router
 from app.api.routes.health import router as health_router
 from app.api.routes.engine import router as engine_router
-from app.api.routes.images import router as images_router
 
 
 logging.basicConfig(
@@ -83,6 +82,7 @@ async def lifespan(app: FastAPI):
         vector_service=vector_service,
     )
 
+    # Generate public GitHub Raw image URLs.
     image_service = ImageService(
         base_url=PUBLIC_API_BASE_URL,
     )
@@ -126,7 +126,6 @@ app.add_middleware(
 app.include_router(search_router)
 app.include_router(health_router)
 app.include_router(engine_router)
-app.include_router(images_router)
 
 
 @app.get("/")

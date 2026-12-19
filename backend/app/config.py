@@ -77,5 +77,5 @@ FRONTEND_ORIGINS = [
 
 PUBLIC_API_BASE_URL = os.getenv(
     "PUBLIC_API_BASE_URL",
-    "http://localhost:8000",
+    "https://raw.githubusercontent.com/Utkarsh-creates/Vector-Studio/main/backend/img/images",
 ).rstrip("/")

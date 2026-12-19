@@ -1,16 +1,17 @@
 
-.venv
-__pycache__
+.venv/
+__pycache__/
 *.pyc
 *.pyo
-.pytest_cache
-.mypy_cache
-.ruff_cache
-.git
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.git/
 .gitignore
 data/
 tests/
 test_*.py
 optimization/
+img/
 models/*.onnx
 !models/clip_text_fp16.onnx
