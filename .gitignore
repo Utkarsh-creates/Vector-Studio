@@ -165,3 +165,5 @@ $RECYCLE.BIN/
 SKILL.md
 SKILL_ani/
 SKILL_front/
+
+.env.example/
