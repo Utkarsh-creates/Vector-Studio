@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ImageOff, LoaderCircle, RotateCcw, Search } from 'lucide-react';
 import { searchImages } from '../services/vectorApi';
 
-const TOP_K = 12;
 const EXAMPLE_QUERIES = [
   'A dog playing in the snow',
   'A child flying a kite',
@@ -59,30 +58,13 @@ function SearchSkeletons() {
   );
 }
 
-function BackendStatus({ status }) {
-  const labels = {
-    checking: 'Checking backend',
-    connected: 'Backend ready',
-    starting: 'Backend is starting',
-    unavailable: 'Backend unavailable',
-    unconfigured: 'API URL not configured',
-  };
-
-  return (
-    <div className={`backend-status backend-status-${status}`} role="status" aria-live="polite">
-      <span className="backend-status-dot" aria-hidden="true" />
-      <span>{labels[status] || labels.unavailable}</span>
-      {status === 'connected' && <span className="backend-status-detail">Render · free instance</span>}
-    </div>
-  );
-}
-
 export default function SearchExperience({ backendStatus, metric }) {
   const [query, setQuery] = useState('');
   const [response, setResponse] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
   const [error, setError] = useState('');
+  const [topK, setTopK] = useState(12);
   const activeRequest = useRef(null);
   const latestRequestId = useRef(0);
   const inputRef = useRef(null);
@@ -120,7 +102,7 @@ export default function SearchExperience({ backendStatus, metric }) {
     setIsLoading(true);
 
     try {
-      const data = await searchImages(normalizedQuery, TOP_K, { signal: controller.signal });
+      const data = await searchImages(normalizedQuery, topK, { signal: controller.signal });
       if (requestId !== latestRequestId.current) return;
       setResponse(data);
     } catch (searchError) {
@@ -147,21 +129,8 @@ export default function SearchExperience({ backendStatus, metric }) {
   const results = response?.results || [];
 
   return (
-    <section className="search-section" id="studio-preview" aria-labelledby="search-title">
-      <div className="section-shell">
-        <div className="search-section-heading">
-          <div>
-            <span className="search-eyebrow">VECTOR STUDIO · FLICKR8K</span>
-            <h2 id="search-title">Search your visual universe.</h2>
-            <p>Describe a scene in natural language. CLIP encodes your query; VECTOR finds the closest images in the collection.</p>
-          </div>
-          <BackendStatus status={backendStatus} />
-        </div>
-
-        <aside className="render-wakeup-note" aria-label="Render free tier response time">
-          <span className="render-note-mark" aria-hidden="true"><LoaderCircle size={16} /></span>
-          <p><strong>First search may take a moment.</strong> This backend runs on Render’s free tier and can spin down when idle. The first request after inactivity may take 50 seconds or more. If a search fails while the connection looks healthy, wait a little and try again.</p>
-        </aside>
+    <section className="search-section" aria-labelledby="search-title">
+      <div className="search-panel-heading"><div><p className="search-overline">Explore the collection</p><h2 id="search-title">Describe a scene</h2><p>Use a sentence, a subject, or a moment in time.</p></div><span className="collection-chip">Flickr8k <span>·</span> {topK} results</span></div>
 
         <form className="semantic-search-form" onSubmit={handleSubmit} aria-busy={isLoading}>
           <label className="visually-hidden" htmlFor="image-search-query">Describe the image you are looking for</label>
@@ -179,6 +148,7 @@ export default function SearchExperience({ backendStatus, metric }) {
             />
             <span className="search-k-limit">{query.length}/500</span>
           </div>
+          <label className="top-k-control"><span>Results</span><select value={topK} onChange={(event) => setTopK(Number(event.target.value))} aria-label="Number of results"><option value={6}>6</option><option value={12}>12</option><option value={24}>24</option></select></label>
           <button className="semantic-search-button" type="submit" disabled={isLoading}>
             {isLoading ? <LoaderCircle className="search-spinner" size={19} aria-hidden="true" /> : <Search size={19} aria-hidden="true" />}
             <span>{isLoading ? 'Searching' : 'Search images'}</span>
@@ -224,8 +194,8 @@ export default function SearchExperience({ backendStatus, metric }) {
         {!isLoading && !error && response && results.length > 0 && (
           <div className="search-response-area">
             <div className="search-results-heading" aria-live="polite">
-              <div><span className="search-results-kicker">SEARCH RESULTS</span><h3>{response.total.toLocaleString()} images for “{response.query}”</h3></div>
-              <span className="search-engine-label">{response.engine} · Top {TOP_K}</span>
+              <div><span className="search-results-kicker">Search results</span><h3>{response.total.toLocaleString()} images for “{response.query}”</h3></div>
+              <span className="search-engine-label">{response.engine} · Top {topK}</span>
             </div>
             <ul className="search-results-grid" aria-label="Image search results">
               {results.map((result) => (
@@ -234,7 +204,6 @@ export default function SearchExperience({ backendStatus, metric }) {
             </ul>
           </div>
         )}
-      </div>
     </section>
   );
 }

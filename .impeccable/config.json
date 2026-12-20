@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-20T17:31:44.374Z",
+        "reason": "The user-supplied design brief explicitly requests Inter for the main interface; Mada remains the locally available fallback."
+      }
+    ]
+  }
+}

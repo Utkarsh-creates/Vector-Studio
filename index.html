@@ -9,10 +9,10 @@
     <script>
       try {
         const savedTheme = localStorage.getItem('vector-theme');
-        document.documentElement.dataset.theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.querySelector('meta[name="theme-color"]').content = document.documentElement.dataset.theme === 'dark' ? '#101517' : '#f4f3ed';
+        document.documentElement.dataset.theme = savedTheme || 'dark';
+        document.querySelector('meta[name="theme-color"]').content = document.documentElement.dataset.theme === 'dark' ? '#101419' : '#f2f5f6';
       } catch {
-        document.documentElement.dataset.theme = 'light';
+        document.documentElement.dataset.theme = 'dark';
       }
     </script>
     <title>VECTOR Studio — See search by meaning.</title>
